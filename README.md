@@ -4,6 +4,8 @@ Speak your syllabus. Know exactly what to study today.
 
 [![CI](https://github.com/rajneesh-18/studyrescue/actions/workflows/ci.yml/badge.svg)](https://github.com/rajneesh-18/studyrescue/actions/workflows/ci.yml)
 
+Live app: https://studyrescueee.vercel.app
+
 Pitch deck: [docs/pitch-deck.pdf](docs/pitch-deck.pdf)
 
 Demo script: [docs/demo-script.md](docs/demo-script.md)
