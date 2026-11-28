@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StudyRescue</title>
+  <style>
+    @page { size: 297mm 167mm; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1f2328; font-family: Georgia, "Noto Serif", serif; }
+    section { page-break-after: always; min-height: 130mm; }
+    section:last-child { page-break-after: auto; }
+    h1 { font-size: 42px; margin: 0 0 12px; }
+    h2 { font-size: 28px; margin: 0 0 16px; color: #0c6b62; }
+    p, li { font-size: 20px; line-height: 1.4; }
+    .pitch { font-size: 28px; }
+  </style>
+</head>
+<body>
+  <section>
+    <h1>StudyRescue</h1>
+    <p class="pitch">Speak your syllabus. Know exactly what to study today.</p>
+  </section>
+  <section>
+    <h2>Problem</h2>
+    <ul>
+      <li>Students preparing for NEET, JEE, boards and university exams usually plan alone.</li>
+      <li>They avoid weak topics, skip revision, and one missed day breaks the timetable.</li>
+      <li>Paid coaching and planners cost money.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Solution</h2>
+    <p>A voice-first planner: weak topics first, revision at 1, 3 and 7 days, a burnout meter, and a one-sentence replan.</p>
+    <p>Free, no login. Your plan never leaves this device. When you use the mic, your browser's speech service processes the audio (in Chrome and Edge this is an online service). The planner itself works offline.</p>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Speak the topics.</li>
+      <li>Confirm the review list.</li>
+      <li>Say “Generate my plan”.</li>
+      <li>Ask “What should I study today?”</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Who it is for and how many</h2>
+    <ul>
+      <li>NEET UG 2026: 22,79,743 registered (NTA), of whom 3,45,247 chose Hindi.</li>
+      <li>JEE Main 2026: 16,04,854 unique registrants (NTA).</li>
+      <li>CBSE 2026: 25,08,319 Class 10 and 18,59,551 Class 12.</li>
+      <li>About 82 lakh exam entries in these three alone (with overlap), before state boards and university exams.</li>
+      <li>Secondary users: students who type slowly, students with disabilities, phone-only students.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What it depends on</h2>
+    <p>(a) The browser Web Speech API: free and needs no key. Chrome and Edge send audio to the browser vendor’s online speech service. Safari is partial. Firefox has no recognition. If it gets costly, restricted or stops working: every voice action has a button and typing works. The planner is 100% offline in core.js. Future path: on-device speech recognition in WebAssembly (for example Whisper or Vosk) or Indian-language speech services.</p>
+    <p>(b) No AI model, no server, no paid API, so running cost is near zero (static hosting only).</p>
+  </section>
+  <section>
+    <h2>Launch plan</h2>
+    <ul>
+      <li>A 4-week pilot with 50–100 students from my school or college.</li>
+      <li>Reach through WhatsApp class groups, teachers and Telegram exam channels.</li>
+      <li>An installable app so it lives on the home screen.</li>
+      <li>Growth through shareable plan summaries and Hindi and regional voice.</li>
+      <li>Success: 60% or more finish 70% of their tasks. 40% or more are still active after a week. 70% or more of “I missed a day” users return within 2 days. “Do you know what to study today?” averages 4 out of 5.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Risks and next steps</h2>
+    <ul>
+      <li>Self-rated confidence. Next: short self-test quizzes that adjust ratings.</li>
+      <li>One-browser storage. Next: optional encrypted sync and export.</li>
+      <li>No reminders when the tab is closed. Next: notifications from the installed app.</li>
+      <li>Accent recognition. Next: more Hinglish phrases, and on-device speech.</li>
+    </ul>
+  </section>
+</body>
+</html>

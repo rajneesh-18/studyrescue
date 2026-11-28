@@ -1,0 +1,75 @@
+.ask-panel {
+  margin-top: var(--sp-24);
+  border: 1px solid var(--border);
+  border-radius: var(--r-16);
+  padding: var(--sp-16);
+  display: grid;
+  gap: var(--sp-12);
+}
+.ask-row { display: flex; align-items: center; gap: var(--sp-16); }
+.mic-round {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  flex: none;
+}
+.mic-round.is-listening { background: var(--danger); color: var(--on-primary); }
+.mic-round .pulse { position: absolute; top: var(--sp-8); right: var(--sp-8); }
+.ask-state { font-size: var(--fs-16); }
+.chat { display: grid; gap: var(--sp-8); }
+.bubble { max-width: 90%; padding: var(--sp-8) var(--sp-12); border-radius: var(--r-12); font-size: var(--fs-14); }
+.bubble-you { margin-left: auto; background: var(--surface-2); }
+.bubble-bot { margin-right: auto; background: var(--primary-soft); color: var(--text); }
+.phrase-row { display: flex; gap: var(--sp-8); flex-wrap: wrap; }
+.phrase {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--r-pill);
+  padding: var(--sp-4) var(--sp-12);
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+.today-foot { margin-top: var(--sp-16); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.today-foot .calendar-time { margin-top: 0; }
+
+.voice-lang {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+.voice-lang select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-8);
+  padding: var(--sp-4) var(--sp-8);
+}
+.review-edit {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-8);
+  padding: var(--sp-8);
+}
+.interim {
+  margin: var(--sp-4) 0 0;
+  color: var(--muted);
+  font-style: italic;
+  min-height: 1.2em;
+}
+.welcome { justify-content: space-between; }

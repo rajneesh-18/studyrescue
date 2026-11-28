@@ -1,0 +1,86 @@
+/* StudyRescue tokens. Every colour used below lives in this block. */
+
+:root {
+  color-scheme: light;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --w-400: 400;
+  --w-500: 500;
+  --w-600: 600;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --r-8: 8px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-pill: 999px;
+  --bg: #efe6d6;
+  --surface: #fffaf1;
+  --surface-2: #f6eee0;
+  --border: #e2d6c2;
+  --text: #1f2328;
+  --muted: #5b6470;
+  --primary: #0c6b62;
+  --primary-hover: #0a5a52;
+  --on-primary: #ffffff;
+  --danger: #b42318;
+  --warn: #b54708;
+  --ok: #067647;
+  --primary-soft: #d7f3ef;
+  --warn-soft: #fde8c8;
+  --danger-soft: #fde8e6;
+  --ok-soft: #d8f3e4;
+  --chip-study-bg: #d7f3ef;
+  --chip-study-fg: #0a5a52;
+  --chip-revise-bg: #e5eefb;
+  --chip-revise-fg: #1849a9;
+  --chip-mock-bg: #f4ebff;
+  --chip-mock-fg: #6941c6;
+  --chip-over-bg: #fde8e6;
+  --chip-over-fg: #b42318;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --ring: #0c6b62;
+  --header: 64px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #10151a;
+  --surface: #161d24;
+  --surface-2: #1c252e;
+  --border: #2a3540;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --primary: #2bb3a3;
+  --primary-hover: #3cc7b6;
+  --on-primary: #06201d;
+  --danger: #f97066;
+  --warn: #fdb022;
+  --ok: #47cd89;
+  --primary-soft: #12332f;
+  --warn-soft: #3a2c12;
+  --danger-soft: #3d201d;
+  --ok-soft: #123328;
+  --chip-study-bg: #12332f;
+  --chip-study-fg: #8ef0e6;
+  --chip-revise-bg: #1a2740;
+  --chip-revise-fg: #9cc4ff;
+  --chip-mock-bg: #2a2140;
+  --chip-mock-fg: #d6bbfb;
+  --chip-over-bg: #3d201d;
+  --chip-over-fg: #ffb0a8;
+  --shadow: none;
+  --ring: #3cc7b6;
+}
+
+* { box-sizing: border-box; }

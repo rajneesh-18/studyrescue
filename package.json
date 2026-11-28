@@ -1,0 +1,16 @@
+{
+  "name": "studyrescue",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Voice-first exam study planner. No runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test",
+    "e2e": "sh scripts/e2e.sh"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

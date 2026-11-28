@@ -1,0 +1,9 @@
+.git
+node_modules
+.env
+*.log
+.DS_Store
+.vercel
+tests
+test-e2e
+scripts
