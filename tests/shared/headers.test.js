@@ -11,12 +11,14 @@ function policies(file) {
   return [...text.matchAll(/"(default-src[^"]+)"/g)].map((match) => match[1]);
 }
 
-test("nginx and the page use the same Content-Security-Policy", () => {
+test("nginx, the page, and Vercel use the same Content-Security-Policy", () => {
   const nginx = policies("nginx.conf");
   const page = policies("public/index.html");
+  const vercel = policies("vercel.json");
   assert.ok(nginx.length > 0);
   assert.ok(page.length > 0);
-  const unique = new Set(nginx.concat(page));
+  assert.ok(vercel.length > 0);
+  const unique = new Set(nginx.concat(page, vercel));
   assert.equal(unique.size, 1);
   const policy = nginx[0];
   assert.match(policy, /worker-src 'self'/);

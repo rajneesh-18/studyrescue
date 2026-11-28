@@ -4,5 +4,7 @@ node_modules
 test
 test-e2e
 scripts
+server
+dist
 *.log
 .DS_Store
