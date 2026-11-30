@@ -36,7 +36,7 @@ The plan rebuilds and the meter turns green.
 
 “What should I study today?”
 
-Read aloud is on, so the answer is spoken.
+Read aloud is on, so the answer is spoken. Wait until that voice finishes. The mic ignores the speaker, so the word thermodynamics in the answer is not a new command.
 
 “Mark thermodynamics done.”
 

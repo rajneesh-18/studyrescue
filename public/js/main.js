@@ -38,6 +38,7 @@ runtime.bind = function bind() {
   });
   runtime.byId('read-aloud').addEventListener('click', function () {
     if (runtime.state.settings.readAloud && window.speechSynthesis) window.speechSynthesis.cancel();
+    runtime.voice.suppressUntil = 0;
     runtime.update({ settings: { readAloud: !runtime.state.settings.readAloud, readAloudChosen: true } });
   });
   runtime.byId('task-list').addEventListener('change', runtime.onToggleTask);

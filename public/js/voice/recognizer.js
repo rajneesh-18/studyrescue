@@ -53,6 +53,7 @@ runtime.stopVoice = function stopVoice() {
 }
 
 runtime.onResult = function onResult(event) {
+  if (Date.now() < runtime.voice.suppressUntil) return;
   try {
     let text = '';
     let interim = '';

@@ -16,7 +16,8 @@ export const runtime = {
   heard: { topic: "", ask: "", topicAt: 0, askAt: 0 },
   voice: {
     rec: null, mode: "", phase: "idle", restarts: 0,
-    stopRequested: false, locked: false, askMessage: "", lastReply: ""
+    stopRequested: false, locked: false, askMessage: "", lastReply: "",
+    suppressUntil: 0
   },
   review: [],
   exchange: { you: "", reply: "" },
