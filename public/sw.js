@@ -3,7 +3,7 @@
    Other shell files are cache-first. Bump CACHE when that list changes. */
 "use strict";
 
-const CACHE = "studyrescue-v6";
+const CACHE = "studyrescue-v7";
 const SHELL = [
   "./",
   "./index.html",

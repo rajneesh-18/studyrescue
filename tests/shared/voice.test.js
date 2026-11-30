@@ -84,6 +84,49 @@ test("Devanagari digits, number words and loanwords parse as topics and commands
   assert.equal(C.parseCommand("तीन घंटे", names).hours, 3);
 });
 
+test("freeform ask uses the caller's topics and changes with the question", () => {
+  const sample = [
+    { name: "Thermodynamics", confidence: 2 },
+    { name: "Organic Chemistry", confidence: 4 },
+    { name: "Cell Biology", confidence: 3 },
+    { name: "Human Physiology", confidence: 2 },
+    { name: "Optics", confidence: 3 }
+  ];
+  const plan = {
+    topics: sample,
+    today: "2026-11-30",
+    days: [{
+      date: "2026-11-30",
+      tasks: [{ topic: "Thermodynamics", minutes: 50, type: "study", done: false }]
+    }, {
+      date: "2026-12-02",
+      tasks: [{ topic: "Optics", minutes: 40, type: "study", done: false }]
+    }]
+  };
+  const thermo = C.asideAnswer("what about thermodynamics", plan, "en");
+  const optics = C.asideAnswer("when should I study optics", plan, "en");
+  const weather = C.asideAnswer("what's the weather", plan, "en");
+  const music = C.asideAnswer("play some music", plan, "en");
+  const outsider = C.asideAnswer("what is photosynthesis", plan, "en");
+  const empty = C.asideAnswer("what about thermodynamics", { topics: [] }, "en");
+  assert.match(thermo, /Thermodynamics/);
+  assert.match(thermo, /confidence 2/);
+  assert.match(thermo, /50 minutes/);
+  assert.match(optics, /Optics/);
+  assert.doesNotMatch(optics, /Thermodynamics/);
+  assert.match(weather, /weather/i);
+  assert.doesNotMatch(weather, /Thermodynamics|Organic Chemistry|Optics/);
+  assert.match(music, /music/i);
+  assert.notEqual(weather, music);
+  assert.notEqual(thermo, weather);
+  assert.match(outsider, /photosynthesis/i);
+  assert.match(outsider, /not on your topic list/);
+  assert.match(empty, /not on your topic list/);
+  assert.match(C.asideAnswer("hello there", plan, "en"), /Hello/);
+  assert.match(C.asideAnswer("explain organic chemistry", plan, "en"), /don't teach/);
+  assert.match(C.asideAnswer("optics kab hai", plan, "hi"), /Optics/);
+});
+
 test("reply templates exist in English and Hindi and follow the voice language", () => {
   assert.match(C.replyText("generated", "en"), /Plan ready/);
   assert.match(C.replyText("generated", "hi"), /प्लान/);

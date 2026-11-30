@@ -8,11 +8,7 @@ runtime.runCommand = function runCommand(text) {
     runtime.paintAsk();
     return;
   }
-  const names = [];
-  const day = runtime.state.plan && runtime.state.plan.days.filter(function (item) { return item.date === runtime.todayIso(); })[0];
-  (day ? day.tasks : []).forEach(function (task) {
-    if (names.indexOf(task.topic) === -1) names.push(task.topic);
-  });
+  const names = runtime.topicRoster().map(function (topic) { return topic.name; });
   const command = runtime.C.parseCommand(text, names, runtime.todayDate());
   runtime.bumpCommand(command.type || 'unknown');
   if (command.type === 'feel') return runtime.onFeel(command.score, text);
@@ -43,7 +39,18 @@ runtime.runCommand = function runCommand(text) {
     return runtime.reply(runtime.say('progress', { countdown: countdown, streak: stats.streak, percent: stats.percent }), text);
   }
   if (command.type === 'done') return runtime.reply(runtime.markSpoken(command.topic), text);
-  runtime.reply(runtime.say('unknown', { heard: text.trim() }), text);
+  runtime.reply(runtime.C.asideAnswer(text, {
+    topics: runtime.topicRoster(),
+    days: (runtime.state.plan && runtime.state.plan.days) || [],
+    today: runtime.todayIso()
+  }, runtime.activeLang()), text);
+}
+
+runtime.topicRoster = function topicRoster() {
+  const plan = runtime.state.plan;
+  if (plan && Array.isArray(plan.topics) && plan.topics.length) return plan.topics;
+  const parsed = runtime.C.parseTopics((runtime.state.input && runtime.state.input.topicsText) || '');
+  return parsed.topics || [];
 }
 
 runtime.reply = function reply(text, you) {
@@ -118,10 +125,28 @@ runtime.markSpoken = function markSpoken(name) {
   const day = runtime.dayByIso(runtime.todayIso());
   const tasks = day ? day.tasks.filter(function (task) { return task.topic === name && !runtime.isDone(task); }) : [];
   if (!name) {
-    const list = day ? day.tasks.map(function (task) { return task.topic; }) : [];
+    const list = runtime.topicRoster().map(function (topic) { return topic.name; });
     return runtime.say('noMatch', { list: list.join(', ') || 'nothing yet' });
   }
-  if (!tasks.length) return runtime.say('already', { topic: name });
+  if (!tasks.length) {
+    const known = runtime.topicRoster().some(function (topic) { return topic.name === name; });
+    const finishedToday = day && day.tasks.some(function (task) { return task.topic === name && runtime.isDone(task); });
+    if (known && finishedToday) return runtime.say('already', { topic: name });
+    if (known) {
+      const today = runtime.todayIso();
+      let nextDate = '';
+      (runtime.state.plan && runtime.state.plan.days || []).forEach(function (item) {
+        if (nextDate || !item || item.date <= today) return;
+        if ((item.tasks || []).some(function (task) { return task.topic === name && !runtime.isDone(task); })) nextDate = item.date;
+      });
+      if (nextDate) {
+        return runtime.say('notToday', { topic: name, date: runtime.C.formatLong(nextDate, runtime.locale()) });
+      }
+      return runtime.say('notScheduled', { topic: name });
+    }
+    const list = runtime.topicRoster().map(function (topic) { return topic.name; });
+    return runtime.say('noMatch', { list: list.join(', ') || 'nothing yet' });
+  }
   runtime.rememberUndo();
   const done = Object.assign({}, runtime.state.done);
   const plan = JSON.parse(JSON.stringify(runtime.state.plan));

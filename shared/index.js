@@ -11,7 +11,7 @@ export {
   normalizeTranscript, wordToNumber, spokenConfidence, cleanSpokenTranscript,
   parseSpokenTopics, voiceReducer, appendTopicLines, isDuplicateTranscript
 } from "./speech-parse.js";
-export { parseCommand, REPLIES, replyText, speechLocale, replyLanguage } from "./commands.js";
+export { parseCommand, asideAnswer, REPLIES, replyText, speechLocale, replyLanguage } from "./commands.js";
 export { buildPlan, replan, applyFeel, undo, sumMinutes } from "./planner.js";
 export { burnout } from "./burnout.js";
 export { progress, countdownText, findOverdue, pilotSummary } from "./progress.js";

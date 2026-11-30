@@ -1,5 +1,5 @@
 import { CONFIG, HOUR_WORDS } from "./config.js";
-import { MONTHS, addDays, asDate, daysBetween, formatISODate, startOfDay } from "./dates.js";
+import { MONTHS, addDays, asDate, daysBetween, formatISODate, formatLong, startOfDay } from "./dates.js";
 import { normalizeTranscript } from "./speech-parse.js";
 
 function normalizeCommand(text) {
@@ -200,6 +200,28 @@ export const REPLIES = {
     missedMarked: "Today is marked as missed. Unfinished work was spread across the days left.",
     catchup: "Caught up. Unfinished tasks were rescheduled from today.",
     unknown: "I heard “{heard}”. Try “What should I study today?”, “Mark a topic done”, or “I missed a day”.",
+    greeting: "Hello. Ask what to study today, or name one of your topics.",
+    thanks: "You're welcome. Ask what is next when you want the next task.",
+    help: "Ask what to study today, what is next, tomorrow's plan, your progress, or name one topic.",
+    identity: "I am StudyRescue. I only use the topics you added. I do not keep a built-in subject list.",
+    joke: "I don't tell jokes. I can read today's study tasks.",
+    weather: "I don't have the weather. Ask what to study today.",
+    clock: "I don't read the clock. Ask how many days are left until the exam.",
+    food: "I don't suggest meals. I can tell you the next study block.",
+    music: "I don't play music. Say a topic is done when you finish it.",
+    sport: "I don't follow scores. Your plan is the only scoreboard here.",
+    news: "I don't have the news. I can read today's tasks.",
+    off: "That sits outside your study plan. I heard “{heard}”. Name one of your topics, or ask what to study today.",
+    unlisted: "{subject} is not on your topic list. I do not use a sample list unless you load it. {yours}",
+    yoursSome: "Your topics are {list}.",
+    yoursNone: "Add your own topics first. Load sample only fills an example.",
+    subjectPlan: "{topic} is confidence {confidence}, {level}. {when}",
+    subjectTeach: "{topic} is on your list at confidence {confidence}, {level}. I schedule it. I don't teach the chapter. {when}",
+    whenToday: "Today it has {minutes} minutes.",
+    whenLater: "It is not today. Next is {date}, {minutes} minutes.",
+    whenNone: "It has no session left on this plan.",
+    notToday: "{topic} is not on today's list. Next is {date}.",
+    notScheduled: "{topic} is not scheduled on the days left.",
     examSet: "Exam date set to {date}.",
     hoursSet: "Daily hours set to {hours}.",
     generated: "Plan ready. Your first tasks are under Today.",
@@ -235,6 +257,28 @@ export const REPLIES = {
     missedMarked: "आज छूट गया। बचा काम आगे के दिनों में रख दिया।",
     catchup: "आज से फिर योजना बन गई। बचा काम आज से जुड़ गया।",
     unknown: "मैंने सुना “{heard}”। “आज क्या पढ़ना है”, “विषय हो गया”, या “एक दिन छूट गया” कहें।",
+    greeting: "नमस्ते। आज क्या पढ़ना है पूछें, या अपना कोई विषय बोलें।",
+    thanks: "आपका स्वागत है। अगला काम पूछ सकते हैं।",
+    help: "आज का काम, अगला काम, कल का प्लान, प्रगति, या एक विषय का नाम पूछें।",
+    identity: "मैं StudyRescue हूँ। मैं वही विषय देखता हूँ जो आपने जोड़े हैं।",
+    joke: "मैं चुटकुले नहीं सुनाता। आज का काम बता सकता हूँ।",
+    weather: "मुझे मौसम नहीं पता। आज क्या पढ़ना है पूछें।",
+    clock: "मैं घड़ी नहीं देखता। परीक्षा में कितने दिन बचे हैं पूछें।",
+    food: "मैं खाने का सुझाव नहीं देता। अगला पढ़ाई का काम बता सकता हूँ।",
+    music: "मैं गाना नहीं चलाता। विषय खत्म हो तो कहें कि वह हो गया।",
+    sport: "मैं स्कोर नहीं देखता। यहाँ सिर्फ आपका प्लान है।",
+    news: "मुझे खबरें नहीं मिलतीं। आज का काम बता सकता हूँ।",
+    off: "यह आपके प्लान से बाहर है। मैंने सुना “{heard}”। अपना कोई विषय बोलें, या आज क्या पढ़ना है पूछें।",
+    unlisted: "{subject} आपकी सूची में नहीं है। मैं नमूना सूची अपने आप नहीं लेता। {yours}",
+    yoursSome: "आपके विषय: {list}।",
+    yoursNone: "पहले अपने विषय जोड़ें। Load sample सिर्फ एक उदाहरण भरता है।",
+    subjectPlan: "{topic} का आत्मविश्वास {confidence} है, {level}। {when}",
+    subjectTeach: "{topic} आपकी सूची में है, आत्मविश्वास {confidence}, {level}। मैं समय रखता हूँ, अध्याय नहीं पढ़ाता। {when}",
+    whenToday: "आज {minutes} मिनट हैं।",
+    whenLater: "आज नहीं है। अगली बार {date}, {minutes} मिनट।",
+    whenNone: "इस प्लान में इसका बचा सत्र नहीं है।",
+    notToday: "{topic} आज की सूची में नहीं है। अगली बार {date}।",
+    notScheduled: "{topic} बचे दिनों में तय नहीं है।",
     examSet: "परीक्षा {date} को है।",
     hoursSet: "रोज़ {hours} घंटे।",
     generated: "प्लान तैयार है। आज का काम नीचे है।",
@@ -288,4 +332,164 @@ export function speechLocale(choice, navigatorLanguage) {
 export function replyLanguage(choice, navigatorLanguage) {
   const locale = speechLocale(choice, navigatorLanguage).toLowerCase();
   return locale.indexOf("hi") === 0 ? "hi" : "en";
+}
+
+const LEVELS = {
+  en: { 1: "shaky", 2: "low", 3: "okay", 4: "good", 5: "strong" },
+  hi: { 1: "कमज़ोर", 2: "थोड़ा कम", 3: "ठीक", 4: "अच्छा", 5: "मज़बूत" }
+};
+
+const ASIDE_KINDS = [
+  { kind: "greeting", test: /^(?:hi|hello|hey|namaste|namaskar|good morning|good evening|good night|kaise ho)\b/ },
+  { kind: "thanks", test: /\b(?:thank you|thanks|shukriya|dhanyavad|dhanyavaad)\b/ },
+  { kind: "help", test: /^(?:help|commands|madad)$|\b(?:what can you do|kya kar sakte ho|kaise madad)\b/ },
+  { kind: "identity", test: /\b(?:who are you|what are you|your name|tum kaun ho)\b/ },
+  { kind: "joke", test: /\b(?:joke|funny|chutkula|chutkula)\b/ },
+  { kind: "weather", test: /\b(?:weather|mausam|temperature|barish|rain)\b/ },
+  { kind: "clock", test: /\b(?:what time|time is it|samay|kitne baje)\b/ },
+  { kind: "food", test: /\b(?:food|lunch|dinner|breakfast|khana|hungry)\b/ },
+  { kind: "music", test: /\b(?:music|song|gana|gaana|playlist)\b/ },
+  { kind: "sport", test: /\b(?:cricket|football|soccer|ipl|sports|match score)\b/ },
+  { kind: "news", test: /\b(?:news|headline|samachar)\b/ }
+];
+
+function asideKind(t) {
+  let found = "";
+  ASIDE_KINDS.forEach(function (item) {
+    if (!found && item.test.test(t)) found = item.kind;
+  });
+  return found;
+}
+
+function topicList(context) {
+  const raw = context && Array.isArray(context.topics) ? context.topics : [];
+  const out = [];
+  const seen = Object.create(null);
+  raw.forEach(function (item) {
+    const name = String(item && item.name || "").replace(/\s+/g, " ").trim();
+    if (!name || seen[name.toLowerCase()]) return;
+    seen[name.toLowerCase()] = true;
+    out.push({ name: name, confidence: item.confidence });
+  });
+  return out;
+}
+
+function mentionedTopic(t, topics) {
+  let best = "";
+  topics.forEach(function (topic) {
+    const lower = topic.name.toLowerCase();
+    if (!lower) return;
+    if (t.indexOf(lower) !== -1 && lower.length > best.length) best = topic.name;
+  });
+  if (best) return best;
+  const words = t.split(" ").filter(function (word) { return word.length >= 5; });
+  let hit = "";
+  let count = 0;
+  topics.forEach(function (topic) {
+    const parts = topic.name.toLowerCase().split(" ").filter(function (part) { return part.length >= 5; });
+    const matched = words.some(function (word) {
+      return parts.some(function (part) {
+        return part.indexOf(word) === 0 || word.indexOf(part) === 0 || editDistance(word, part) <= 1;
+      });
+    });
+    if (matched) {
+      count += 1;
+      hit = topic.name;
+    }
+  });
+  return count === 1 ? hit : "";
+}
+
+function askedSubject(t) {
+  const patterns = [
+    /^(?:what about|how about|tell me about|about)\s+(.+)$/,
+    /^(?:when (?:do|should) i (?:study|revise)|when is)\s+(.+)$/,
+    /^(?:how confident am i (?:in|on|with)|confidence (?:of|in|for))\s+(.+)$/,
+    /^(?:explain|define|teach me|what is|whats)\s+(.+)$/,
+    /^(.+?)\s+(?:ke bare mein|ke baare mein|ke bare me|batao|kab hai)$/
+  ];
+  let phrase = "";
+  patterns.forEach(function (pattern) {
+    if (phrase) return;
+    const match = pattern.exec(t);
+    if (match) phrase = match[1].replace(/^(?:the|a|an)\s+/, "").trim();
+  });
+  return phrase.replace(/[?.!]+$/g, "").trim();
+}
+
+function wantsLesson(t) {
+  return /\b(?:explain|define|teach|what is|whats)\b/.test(t);
+}
+
+function openMinutes(day, name) {
+  let minutes = 0;
+  (day.tasks || []).forEach(function (task) {
+    if (task && task.topic === name && task.done !== true) minutes += Number(task.minutes) || 0;
+  });
+  return minutes;
+}
+
+function whenClause(name, context, lang) {
+  const today = String(context && context.today || "");
+  const days = context && Array.isArray(context.days) ? context.days : [];
+  let later = null;
+  let todayMinutes = 0;
+  days.forEach(function (day) {
+    if (!day || !day.date) return;
+    const minutes = openMinutes(day, name);
+    if (!minutes) return;
+    if (day.date === today) todayMinutes += minutes;
+    else if (day.date > today && !later) later = { date: day.date, minutes: minutes };
+  });
+  if (todayMinutes) return replyText("whenToday", lang, { minutes: todayMinutes });
+  if (later) {
+    const locale = lang === "hi" ? "hi-IN" : "en-GB";
+    return replyText("whenLater", lang, { date: formatLong(later.date, locale), minutes: later.minutes });
+  }
+  return replyText("whenNone", lang);
+}
+
+function yoursClause(topics, lang) {
+  if (!topics.length) return replyText("yoursNone", lang);
+  const shown = topics.slice(0, 6).map(function (topic) { return topic.name; });
+  const extra = topics.length - shown.length;
+  const list = shown.join(", ") + (extra > 0 ? " +" + extra : "");
+  return replyText("yoursSome", lang, { list: list });
+}
+
+/**
+ * Reply for speech that is not a planner command.
+ * Uses only topics in context. The sample list is never assumed.
+ * @param {string} text
+ * @param {{topics?: {name: string, confidence?: number}[], days?: object[], today?: string}} [context]
+ * @param {"en"|"hi"} [lang]
+ * @returns {string}
+ */
+export function asideAnswer(text, context, lang) {
+  const heard = normalizeTranscript(String(text || "")).replace(/\s+/g, " ").trim();
+  const t = normalizeCommand(heard);
+  const language = lang === "hi" ? "hi" : "en";
+  const topics = topicList(context || {});
+  const bag = context || {};
+  if (!t) return replyText("off", language, { heard: heard });
+  const named = mentionedTopic(t, topics);
+  if (named) {
+    const topic = topics.filter(function (item) { return item.name === named; })[0];
+    const levels = LEVELS[language];
+    const confidence = topic && topic.confidence != null ? topic.confidence : "";
+    const data = {
+      topic: named,
+      confidence: confidence,
+      level: levels[confidence] || levels[3],
+      when: whenClause(named, bag, language)
+    };
+    return replyText(wantsLesson(t) ? "subjectTeach" : "subjectPlan", language, data);
+  }
+  const kind = asideKind(t);
+  if (kind) return replyText(kind, language);
+  const subject = askedSubject(t);
+  if (subject && subject.length > 1) {
+    return replyText("unlisted", language, { subject: subject, yours: yoursClause(topics, language) });
+  }
+  return replyText("off", language, { heard: heard });
 }
